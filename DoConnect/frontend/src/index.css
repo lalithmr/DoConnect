@@ -1,0 +1,88 @@
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+  /* Light Theme Variables */
+  --bg-color: #f8f9fa;
+  --bg-paper: #ffffff;
+  --text-color: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --scrollbar-bg: #e9ecef;
+  --scrollbar-thumb: #ccc;
+  
+  /* Admin Glassmorphism Variables */
+  --stat-bg-from: rgba(255, 255, 255, 0.9);
+  --stat-bg-to: rgba(255, 255, 255, 0.4);
+  --stat-border: rgba(255, 255, 255, 0.5);
+  --stat-warn-from: rgba(255, 243, 205, 0.9);
+  --stat-warn-to: rgba(255, 235, 153, 0.6);
+  --stat-warn-border: rgba(255, 193, 7, 0.4);
+  
+  /* Chips Light */
+  --chip-appr-bg: #ecfdf5; --chip-appr-c: #059669; --chip-appr-bc: #a7f3d0;
+  --chip-pend-bg: #fffbeb; --chip-pend-c: #d97706; --chip-pend-bc: #fde68a;
+  --chip-res-bg: #f1f5f9;  --chip-res-c: #475569;  --chip-res-bc: #cbd5e1;
+  --chip-act-bg: #eff6ff;  --chip-act-c: #2563eb;  --chip-act-bc: #bfdbfe;
+}
+
+[data-theme='dark'] {
+  /* Dark Theme Variables */
+  --bg-color: #0f172a;
+  --bg-paper: #1e293b;
+  --text-color: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --scrollbar-bg: #0f172a;
+  --scrollbar-thumb: #475569;
+  
+  /* Admin Glassmorphism Dark Variables */
+  --stat-bg-from: rgba(30, 41, 59, 0.8);
+  --stat-bg-to: rgba(30, 41, 59, 0.3);
+  --stat-border: rgba(255, 255, 255, 0.05);
+  --stat-warn-from: rgba(113, 63, 18, 0.6);
+  --stat-warn-to: rgba(113, 63, 18, 0.3);
+  --stat-warn-border: rgba(234, 179, 8, 0.2);
+  
+  /* Chips Dark */
+  --chip-appr-bg: rgba(5, 150, 105, 0.1); --chip-appr-c: #34d399; --chip-appr-bc: rgba(5, 150, 105, 0.2);
+  --chip-pend-bg: rgba(217, 119, 6, 0.1); --chip-pend-c: #fbbf24; --chip-pend-bc: rgba(217, 119, 6, 0.2);
+  --chip-res-bg: rgba(71, 85, 105, 0.2);  --chip-res-c: #94a3b8;  --chip-res-bc: rgba(71, 85, 105, 0.3);
+  --chip-act-bg: rgba(37, 99, 235, 0.1);  --chip-act-c: #60a5fa;  --chip-act-bc: rgba(37, 99, 235, 0.2);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

@@ -1,0 +1,168 @@
+/* ── Navbar Container ────────────────────────────── */
+.nav-bar {
+    background-color: #738226;
+    border-bottom: 2px solid #f878e9;
+    position: sticky;
+    top: 0;
+    z-index: 1100;
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ── Brand ──────────────────────────────────────── */
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #ffffff;
+    cursor: pointer;
+    user-select: none;
+}
+
+.nav-brand-text {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+}
+
+/* ── Nav Links (center) ────────────────────────── */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 24px;
+    flex: 1;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #cbd5e0;
+    padding: 6px 14px;
+    border-radius: 4px;
+    transition: color 0.15s, background-color 0.15s;
+}
+
+.nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Right-side actions ────────────────────────── */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ── Buttons ────────────────────────────────────── */
+.nav-btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+}
+
+.nav-btn-admin {
+    background-color: #db8941;
+    color: #ffffff;
+}
+
+.nav-btn-admin:hover {
+    background-color: #d35400;
+}
+
+.nav-btn-login {
+    background: none;
+    color: #e2e8f0;
+    border-color: transparent;
+}
+
+.nav-btn-login:hover {
+    color: #ffffff;
+    background-color: rgba(187, 23, 23, 0.725);
+}
+
+.nav-btn-register {
+    background-color: #4299e1;
+    color: #ffffff;
+}
+
+.nav-btn-register:hover {
+    background-color: #ce3194;
+}
+
+.nav-btn-logout {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e2e8f0;
+}
+
+.nav-btn-logout:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #ffffff;
+}
+
+/* ── Divider ────────────────────────────────────── */
+.nav-divider {
+    width: 1px;
+    height: 24px;
+    background-color: rgba(255, 255, 255, 0.15);
+    margin: 0 2px;
+}
+
+/* ── Responsive adjustments ─────────────────────── */
+@media (max-width: 768px) {
+    .nav-inner {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 16px;
+        gap: 10px;
+    }
+    .nav-brand {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 8px;
+    }
+    .nav-links {
+        margin-left: 0;
+        justify-content: center;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .nav-actions {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+    }
+    .nav-divider {
+        display: none;
+    }
+}

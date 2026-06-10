@@ -1,0 +1,113 @@
+/* ── Login Page ────────────────────────────────── */
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px;
+}
+
+.login-card {
+    background: #ffffff;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    padding: 30px 24px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.login-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2b3e50;
+    text-align: center;
+    margin: 0 0 20px;
+}
+
+/* ── Alert ──────────────────────────────────────── */
+.login-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+/* ── Form Fields ────────────────────────────────── */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.login-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #495057;
+}
+
+.login-input {
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #333333;
+    outline: none;
+    background: #ffffff;
+}
+
+.login-input:focus {
+    border-color: #4fdc51;
+    box-shadow: 0 0 0 0.2rem rgba(87, 245, 66, 0.25);
+}
+
+/* ── Checkbox ───────────────────────────────────── */
+.login-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.login-checkbox-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.login-checkbox-row label {
+    font-size: 13px;
+    color: #495057;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ── Submit Button ──────────────────────────────── */
+.login-submit {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    background: #7cdb49;
+    color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.1s;
+}
+
+.login-submit:hover {
+    background: #0056b3;
+}

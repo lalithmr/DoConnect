@@ -1,0 +1,202 @@
+/* ── Admin Dashboard Page ─────────────────────────────── */
+.adm-page {
+    animation: admFadeIn 0.4s ease-out;
+}
+
+@keyframes admFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Uiverse.io Glassmorphism Stat Cards ─────────────────────────────────────── */
+.adm-stat-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--stat-bg-from) 0%, var(--stat-bg-to) 100%);
+    border-radius: 12px;
+    border: 1px solid var(--stat-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.07);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 24px 10px;
+    text-align: center;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.adm-stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-25deg);
+    animation: shine 4s infinite;
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    20% { left: 200%; }
+    100% { left: 200%; }
+}
+
+.adm-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+}
+
+.adm-stat-card.warn {
+    background: linear-gradient(135deg, var(--stat-warn-from) 0%, var(--stat-warn-to) 100%);
+    border-color: var(--stat-warn-border);
+}
+
+.adm-stat-num {
+    display: block;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--text-color);
+    line-height: 1;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
+
+.adm-stat-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-top: 8px;
+    letter-spacing: 0.08em;
+}
+
+/* ── Content Cards (Questions / Answers) ────────────── */
+.adm-card {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-paper);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.adm-card:hover {
+    border-color: var(--text-muted);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.adm-card-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.adm-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0 0 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.adm-card-preview {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 10px;
+    line-height: 1.5;
+}
+
+.adm-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.adm-card-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    align-items: flex-start;
+}
+
+/* ── Status / Approval Chips ─────────────────────────── */
+.adm-chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.adm-chip-approved  { background: var(--chip-appr-bg); color: var(--chip-appr-c); border-color: var(--chip-appr-bc); }
+.adm-chip-pending   { background: var(--chip-pend-bg); color: var(--chip-pend-c); border-color: var(--chip-pend-bc); }
+.adm-chip-resolved  { background: var(--chip-res-bg); color: var(--chip-res-c); border-color: var(--chip-res-bc); }
+.adm-chip-active-s  { background: var(--chip-act-bg); color: var(--chip-act-c); border-color: var(--chip-act-bc); }
+.adm-chip-topic     { background: var(--chip-res-bg); color: var(--chip-res-c); border-color: var(--chip-res-bc); }
+.adm-chip-admin     { background: var(--chip-act-bg); color: var(--chip-act-c); border-color: var(--chip-act-bc); }
+.adm-chip-user      { background: var(--chip-res-bg); color: var(--chip-res-c); border-color: var(--chip-res-bc); }
+.adm-chip-online    { background: var(--chip-appr-bg); color: var(--chip-appr-c); border-color: var(--chip-appr-bc); }
+.adm-chip-offline   { background: var(--chip-pend-bg); color: var(--chip-pend-c); border-color: var(--chip-pend-bc); }
+
+/* ── Users Table ─────────────────────────────────────── */
+.adm-table-wrapper {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+/* Shared table header cell */
+.adm-th {
+    font-weight: 700 !important;
+    font-size: 0.75rem !important;
+    text-transform: uppercase !important;
+    color: var(--text-muted) !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    background: var(--bg-color) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* ── Empty State ─────────────────────────────────────── */
+.adm-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* ── Question reference link in answers ─────────────── */
+.adm-q-ref {
+    font-size: 13px;
+    font-weight: 700;
+    color: #3b82f6;
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* ── Responsive adjustments ─────────────────────── */
+@media (max-width: 768px) {
+    .adm-card {
+        flex-direction: column;
+    }
+    .adm-card-actions {
+        width: 100%;
+        justify-content: flex-start;
+        margin-top: 8px;
+    }
+    .adm-table-wrapper {
+        overflow-x: auto;
+    }
+}

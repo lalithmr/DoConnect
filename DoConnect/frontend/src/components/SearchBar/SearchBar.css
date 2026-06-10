@@ -1,0 +1,77 @@
+/* From Uiverse.io by alexruix */ 
+.uiverse-search-form {
+  --timing: 0.3s;
+  --width-of-input: 100%;
+  --height-of-input: 44px;
+  --bg-color-of-input: var(--bg-paper);
+  --border-color-of-input: var(--border-color);
+  --text-color-of-input: var(--text-color);
+  --border-radius: 20px;
+  --active-color: var(--chip-act-c);
+  --active-bg-color: var(--chip-act-bg);
+  
+  display: flex;
+  align-items: center;
+  width: var(--width-of-input);
+  height: var(--height-of-input);
+  background-color: var(--bg-color-of-input);
+  border: 1px solid var(--border-color-of-input);
+  border-radius: var(--border-radius);
+  padding: 0 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: box-shadow var(--timing), border-color var(--timing);
+  margin: 15px 0 25px;
+}
+
+.uiverse-search-form:focus-within {
+  border-color: var(--active-color);
+  box-shadow: 0 0 0 4px var(--active-bg-color);
+}
+
+.uiverse-search-input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 0 10px;
+  font-size: 15px;
+  color: var(--text-color-of-input);
+}
+
+.uiverse-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.uiverse-search-form button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition: color var(--timing), background-color var(--timing);
+}
+
+.uiverse-search-form button:hover {
+  background-color: var(--scrollbar-bg);
+  color: var(--text-color);
+}
+
+.uiverse-search-form button[type="submit"]:hover {
+  color: var(--active-color);
+}
+
+.uiverse-search-form .reset {
+  display: none;
+}
+.uiverse-search-input:not(:placeholder-shown) ~ .reset {
+  display: flex;
+}
+.uiverse-search-form svg {
+  width: 18px;
+  height: 18px;
+}
