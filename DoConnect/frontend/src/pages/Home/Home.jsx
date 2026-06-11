@@ -4,7 +4,7 @@ import { AuthContext } from '../../context/AuthContext';
 import { getQuestions } from '../../services/questionService';
 import SearchBar from '../../components/SearchBar/SearchBar';
 import QuestionCard from '../../components/QuestionCard/QuestionCard';
-import { Container, Typography, Alert, Box } from '@mui/material';
+import { Alert } from '@mui/material';
 import './Home.css';
 
 // ─── Home Page ─────────────────────────────────────────────────────────────────
@@ -32,7 +32,7 @@ const Home = () => {
     }, [searchQuery]);
 
     return (
-        <Container maxWidth="md" sx={{ py: 3 }}>
+        <div className="home-page">
             {/* Show Welcome banner if the user/admin is logged out */}
             {!token && (
                 <Alert
@@ -47,13 +47,9 @@ const Home = () => {
                 </Alert>
             )}
 
-            <Typography
-                variant="h5"
-                component="h1"
-                sx={{ fontWeight: 700, color: '#2b3e50', mb: 2 }}
-            >
+            <h1 className="home-title">
                 Latest Questions
-            </Typography>
+            </h1>
 
             {/* Reusable Search Bar Component */}
             <SearchBar
@@ -63,15 +59,11 @@ const Home = () => {
             />
 
             {/* Questions Feed List */}
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+            <div className="home-questions-list">
                 {questions.length === 0 ? (
-                    <Typography
-                        variant="body1"
-                        align="center"
-                        sx={{ color: '#6c757d', py: 6 }}
-                    >
+                    <p className="home-empty">
                         No approved questions found matching your search.
-                    </Typography>
+                    </p>
                 ) : (
                     questions.map(q => (
                         <QuestionCard
@@ -81,8 +73,8 @@ const Home = () => {
                         />
                     ))
                 )}
-            </Box>
-        </Container>
+            </div>
+        </div>
     );
 };
 

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext, useRef } from 'react';
 import { io } from 'socket.io-client';
 import { AuthContext } from '../../context/AuthContext';
-import { Container, Card, Typography, Box, TextField, Button, Chip } from '@mui/material';
+import { TextField, Button, Chip } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
 import './Chat.css';
 
@@ -70,29 +70,20 @@ const Chat = () => {
     }, []);
 
     return (
-        <Container maxWidth="sm" sx={{ py: 3 }}>
-            <Card sx={{ display: 'flex', flexDirection: 'column', height: '75vh', border: '1px solid #ced4da', borderRadius: '4px', boxShadow: 'none' }}>
+        <div style={{ padding: '24px 16px' }}>
+            <div className="chat-wrapper">
                 {/* Header */}
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', p: 2, borderBottom: '1px solid #dee2e6', bgcolor: '#f8f9fa' }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Box 
-                            sx={{ 
-                                width: 8, 
-                                height: 8, 
-                                borderRadius: '50%', 
-                                bgcolor: isConnected ? '#28a745' : '#ffc107' 
-                            }} 
-                        />
-                        <Box>
-                            <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#2b3e50', m: 0, lineHeight: 1.2 }}>
-                                Global Chat
-                            </Typography>
-                            <Typography variant="caption" sx={{ color: '#6c757d', display: 'block', mt: 0.2 }}>
+                <div className="chat-header">
+                    <div className="chat-header-left">
+                        <div className={`chat-status-dot ${isConnected ? 'connected' : 'disconnected'}`} />
+                        <div>
+                            <span className="chat-title">Global Chat</span>
+                            <span className="chat-subtitle">
                                 {isConnected ? 'Connected · Everyone can see this chat' : 'Reconnecting...'}
-                            </Typography>
-                        </Box>
-                    </Box>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                            </span>
+                        </div>
+                    </div>
+                    <div className="chat-header-right" style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                         {messages.length > 0 && (
                             <Button 
                                 onClick={clearMessages} 
@@ -109,81 +100,50 @@ const Chat = () => {
                             size="small" 
                             sx={{ bgcolor: '#e9ecef', color: '#495057', borderRadius: '4px', fontWeight: 600 }}
                         />
-                    </Box>
-                </Box>
+                    </div>
+                </div>
 
                 {/* Messages List Area */}
-                <Box sx={{ flexGrow: 1, overflowY: 'auto', p: 2, bgcolor: '#f8f9fa', display: 'flex', flexDirection: 'column', gap: 1 }}>
+                <div className="chat-messages">
                     {messages.length === 0 ? (
-                        <Box sx={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', color: '#6c757d' }}>
-                            <Typography variant="body2">No messages yet. Be the first to say something!</Typography>
-                        </Box>
+                        <div className="chat-empty">
+                            <span className="chat-empty-icon">💬</span>
+                            <p>No messages yet. Be the first to say something!</p>
+                        </div>
                     ) : (
                         groupedMessages.map((msg, i) => {
                             const isMe = msg.senderId === user?._id;
                             const isAdmin = msg.senderRole === 'admin';
+                            
+                            const rowClass = `chat-msg-row ${isMe ? 'me' : 'other'} ${msg.isGrouped ? 'grouped' : ''}`;
+                            const bubbleClass = `chat-bubble ${isMe ? 'bubble-me' : isAdmin ? 'bubble-admin' : 'bubble-other'}`;
+
                             return (
-                                <Box 
-                                    key={i} 
-                                    sx={{ 
-                                        display: 'flex', 
-                                        justifyContent: isMe ? 'flex-end' : 'flex-start',
-                                        mt: msg.isGrouped ? 0.25 : 1
-                                    }}
-                                >
-                                    <Box 
-                                        sx={{ 
-                                            maxWidth: '70%', 
-                                            p: 1.5, 
-                                            borderRadius: '4px', 
-                                            bgcolor: isMe ? '#007bff' : isAdmin ? '#f8d7da' : '#ffffff',
-                                            color: isMe ? '#ffffff' : isAdmin ? '#721c24' : '#333333',
-                                            border: `1px solid ${isMe ? '#0069d9' : isAdmin ? '#f5c6cb' : '#ced4da'}`,
-                                            display: 'flex',
-                                            flexDirection: 'column'
-                                        }}
-                                    >
+                                <div key={i} className={rowClass}>
+                                    <div className={bubbleClass}>
                                         {!isMe && !msg.isGrouped && (
-                                            <Typography 
-                                                variant="caption" 
-                                                sx={{ 
-                                                    fontWeight: 700, 
-                                                    color: isAdmin ? '#721c24' : '#0056b3', 
-                                                    mb: 0.5, 
-                                                    display: 'flex', 
-                                                    alignItems: 'center', 
-                                                    gap: 0.5 
-                                                }}
-                                            >
+                                            <span className={`chat-sender ${isAdmin ? 'sender-admin' : ''}`}>
                                                 {msg.senderName}
-                                                {isAdmin && (
-                                                    <Box component="span" sx={{ fontSize: '0.65rem', bgcolor: '#f5c6cb', color: '#721c24', px: 0.5, py: 0.1, borderRadius: '2px', textTransform: 'uppercase' }}>
-                                                        Admin
-                                                    </Box>
-                                                )}
-                                            </Typography>
+                                                {isAdmin && <span className="admin-tag">Admin</span>}
+                                            </span>
                                         )}
-                                        <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', lineHeight: 1.45, fontSize: '0.85rem' }}>
+                                        <div className="chat-text">
                                             {msg.messageText}
-                                        </Typography>
-                                        <Typography 
-                                            variant="caption" 
-                                            align="right" 
-                                            sx={{ display: 'block', mt: 0.5, opacity: 0.7, fontSize: '0.65rem' }}
-                                        >
+                                        </div>
+                                        <span className="chat-time">
                                             {msg.timestamp}
-                                        </Typography>
-                                    </Box>
-                                </Box>
+                                        </span>
+                                    </div>
+                                </div>
                             );
                         })
                     )}
                     <div ref={bottomRef} />
-                </Box>
+                </div>
 
                 {/* Input Area */}
-                <Box sx={{ p: 1.5, borderTop: '1px solid #dee2e6', bgcolor: '#ffffff' }}>
-                    <Box component="form" onSubmit={handleSend} sx={{ display: 'flex', gap: 1 }}>
+                <div className="chat-input-area">
+                    <form className="chat-form" onSubmit={handleSend} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                         <TextField
                             fullWidth
                             size="small"
@@ -209,15 +169,16 @@ const Chat = () => {
                                 borderRadius: '4px',
                                 boxShadow: 'none',
                                 '&:hover': { bgcolor: '#0056b3', boxShadow: 'none' },
-                                '&:disabled': { opacity: 0.5 }
+                                '&:disabled': { opacity: 0.5 },
+                                flexShrink: 0
                             }}
                         >
                             Send
                         </Button>
-                    </Box>
-                </Box>
-            </Card>
-        </Container>
+                    </form>
+                </div>
+            </div>
+        </div>
     );
 };
 

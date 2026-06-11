@@ -5,7 +5,7 @@ import { getQuestionById } from '../../services/questionService';
 import { getAnswersForQuestion, createAnswer, likeAnswer, commentAnswer } from '../../services/answerService';
 import QuestionCard from '../../components/QuestionCard/QuestionCard';
 import AnswerCard from '../../components/AnswerCard/AnswerCard';
-import { Container, Typography, Alert, Divider, Card, CardContent, TextField, Button, Box } from '@mui/material';
+import { TextField, Button, Alert } from '@mui/material';
 import './QuestionDetails.css';
 
 // ─── Question Details & Answers Page ──────────────────────────────────────────
@@ -80,18 +80,18 @@ const QuestionDetails = () => {
 
     if (!question) {
         return (
-            <Container maxWidth="md" sx={{ py: 6 }}>
-                <Typography align="center" variant="body1" sx={{ color: '#6c757d' }}>
+            <div className="qdetails-page">
+                <div className="qdetails-loading">
                     Loading...
-                </Typography>
-            </Container>
+                </div>
+            </div>
         );
     }
 
     const isClosed = question.status === 'resolved';
 
     return (
-        <Container maxWidth="md" sx={{ py: 3 }}>
+        <div className="qdetails-page">
             {/* Display Question details using QuestionCard component */}
             <QuestionCard question={question} />
 
@@ -103,14 +103,14 @@ const QuestionDetails = () => {
             )}
 
             {/* Display list of answers */}
-            <Typography variant="h6" sx={{ fontWeight: 700, color: '#2b3e50', mt: 4, mb: 2 }}>
+            <h2 className="qdetails-answers-title">
                 Answers ({answers.length})
-            </Typography>
+            </h2>
 
             {answers.length === 0 ? (
-                <Typography variant="body2" sx={{ color: '#6c757d', mb: 3 }}>
+                <p className="qdetails-no-answers">
                     No approved answers yet.
-                </Typography>
+                </p>
             ) : (
                 answers.map(ans => (
                     <AnswerCard
@@ -122,68 +122,66 @@ const QuestionDetails = () => {
                 ))
             )}
 
-            <Divider sx={{ my: 4 }} />
+            <hr className="qdetails-divider" />
 
             {/* Render input form if user is logged in and question is active */}
             {token ? (
                 !isClosed ? (
-                    <Card sx={{ border: '1px solid #ced4da', borderRadius: '4px', boxShadow: 'none', mt: 3 }}>
-                        <CardContent sx={{ p: 3 }}>
-                            <Typography variant="h6" sx={{ fontWeight: 700, color: '#2b3e50', mb: 2, fontSize: '1.05rem' }}>
-                                Your Answer
-                            </Typography>
+                    <div className="qdetails-answer-card">
+                        <h3 className="qdetails-answer-card-title">
+                            Your Answer
+                        </h3>
 
-                            {error && (
-                                <Alert severity="error" sx={{ mb: 2, borderRadius: '4px' }}>
-                                    {error}
-                                </Alert>
-                            )}
+                        {error && (
+                            <Alert severity="error" sx={{ mb: 2, borderRadius: '4px' }}>
+                                {error}
+                            </Alert>
+                        )}
 
-                            {successMessage && (
-                                <Alert severity="success" sx={{ mb: 2, borderRadius: '4px' }}>
-                                    {successMessage}
-                                </Alert>
-                            )}
+                        {successMessage && (
+                            <Alert severity="success" sx={{ mb: 2, borderRadius: '4px' }}>
+                                {successMessage}
+                            </Alert>
+                        )}
 
-                            <Box component="form" onSubmit={handleAnswerSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                                <TextField
-                                    placeholder="Type your answer here..."
-                                    value={newAnswer}
-                                    onChange={(e) => setNewAnswer(e.target.value)}
-                                    required
-                                    fullWidth
-                                    multiline
-                                    rows={4}
-                                    sx={{ '& .MuiOutlinedInput-root': { borderRadius: '4px' } }}
-                                />
-                                <Button
-                                    type="submit"
-                                    variant="contained"
-                                    sx={{
-                                        bgcolor: '#007bff',
-                                        color: '#ffffff',
-                                        alignSelf: 'flex-start',
-                                        py: 1,
-                                        px: 3,
-                                        textTransform: 'none',
-                                        fontWeight: 600,
-                                        borderRadius: '4px',
-                                        boxShadow: 'none',
-                                        '&:hover': { bgcolor: '#0056b3', boxShadow: 'none' }
-                                    }}
-                                >
-                                    Post Answer
-                                </Button>
-                            </Box>
-                        </CardContent>
-                    </Card>
+                        <form className="qdetails-answer-form" onSubmit={handleAnswerSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                            <TextField
+                                placeholder="Type your answer here..."
+                                value={newAnswer}
+                                onChange={(e) => setNewAnswer(e.target.value)}
+                                required
+                                fullWidth
+                                multiline
+                                rows={4}
+                                sx={{ '& .MuiOutlinedInput-root': { borderRadius: '4px' } }}
+                            />
+                            <Button
+                                type="submit"
+                                variant="contained"
+                                sx={{
+                                    bgcolor: '#007bff',
+                                    color: '#ffffff',
+                                    alignSelf: 'flex-start',
+                                    py: 1,
+                                    px: 3,
+                                    textTransform: 'none',
+                                    fontWeight: 600,
+                                    borderRadius: '4px',
+                                    boxShadow: 'none',
+                                    '&:hover': { bgcolor: '#0056b3', boxShadow: 'none' }
+                                }}
+                            >
+                                Post Answer
+                            </Button>
+                        </form>
+                    </div>
                 ) : null
             ) : (
                 <Alert severity="info" sx={{ mt: 3, borderRadius: '4px' }}>
                     Please login to post an answer.
                 </Alert>
             )}
-        </Container>
+        </div>
     );
 };
 

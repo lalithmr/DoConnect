@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { AuthContext } from '../../context/AuthContext';
-import { Container, Card, CardContent, Typography, Box, Chip, Alert } from '@mui/material';
+import { Alert, Chip } from '@mui/material';
 import './Profile.css';
 
 // ─── Profile Details Page ──────────────────────────────────────────────────────
@@ -11,52 +11,38 @@ const Profile = () => {
     // If user is not authenticated, display login request message
     if (!user) {
         return (
-            <Container maxWidth="sm" sx={{ py: 6 }}>
-                <Alert severity="info" sx={{ borderRadius: '4px' }}>
+            <div className="profile-page">
+                <Alert severity="info" sx={{ borderRadius: '4px', width: '100%', maxWidth: '480px' }}>
                     Please login to view your profile.
                 </Alert>
-            </Container>
+            </div>
         );
     }
 
     return (
-        <Container maxWidth="sm" sx={{ py: 6, display: 'flex', justifyContent: 'center' }}>
-            <Card sx={{ width: '100%', border: '1px solid #ced4da', borderRadius: '4px', boxShadow: 'none' }}>
-                <CardContent sx={{ p: 4 }}>
-                    <Typography 
-                        variant="h5" 
-                        component="h1" 
-                        sx={{ fontWeight: 700, color: '#2b3e50', mb: 3 }}
-                    >
-                        User Profile
-                    </Typography>
-                    
-                    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
-                        {/* User Name */}
-                        <Box>
-                            <Typography variant="caption" sx={{ display: 'block', color: '#6c757d', fontWeight: 700, textTransform: 'uppercase', mb: 0.5 }}>
-                                Name
-                            </Typography>
-                            <Typography variant="body1" sx={{ color: '#333333', fontWeight: 500 }}>
-                                {user.name}
-                            </Typography>
-                        </Box>
+        <div className="profile-page">
+            <div className="profile-card">
+                <h1 className="profile-title">
+                    User Profile
+                </h1>
+                
+                <div className="profile-details">
+                    {/* User Name */}
+                    <div className="profile-field">
+                        <span className="profile-label">Name</span>
+                        <p className="profile-value">{user.name}</p>
+                    </div>
 
-                        {/* User Email */}
-                        <Box>
-                            <Typography variant="caption" sx={{ display: 'block', color: '#6c757d', fontWeight: 700, textTransform: 'uppercase', mb: 0.5 }}>
-                                Email
-                            </Typography>
-                            <Typography variant="body1" sx={{ color: '#333333', fontWeight: 500 }}>
-                                {user.email}
-                            </Typography>
-                        </Box>
+                    {/* User Email */}
+                    <div className="profile-field">
+                        <span className="profile-label">Email</span>
+                        <p className="profile-value">{user.email}</p>
+                    </div>
 
-                        {/* User Role */}
-                        <Box>
-                            <Typography variant="caption" sx={{ display: 'block', color: '#6c757d', fontWeight: 700, textTransform: 'uppercase', mb: 0.5 }}>
-                                Role
-                            </Typography>
+                    {/* User Role */}
+                    <div className="profile-field">
+                        <span className="profile-label">Role</span>
+                        <div style={{ display: 'flex' }}>
                             <Chip 
                                 label={user.role} 
                                 size="small"
@@ -70,11 +56,11 @@ const Profile = () => {
                                     fontSize: '0.75rem'
                                 }} 
                             />
-                        </Box>
-                    </Box>
-                </CardContent>
-            </Card>
-        </Container>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     );
 };
 

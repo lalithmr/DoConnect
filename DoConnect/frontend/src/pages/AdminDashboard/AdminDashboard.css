@@ -3,16 +3,51 @@
     animation: admFadeIn 0.4s ease-out;
 }
 
+.adm-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
 @keyframes admFadeIn {
     from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: translateY(0); }
 }
 
+/* Typography & Layout */
+.adm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.adm-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.adm-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 4px 0 0 0;
+}
+
 /* ── Uiverse.io Glassmorphism Stat Cards ─────────────────────────────────────── */
+.adm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
 .adm-stat-card {
     position: relative;
     width: 100%;
-    height: 100%;
     background: linear-gradient(135deg, var(--stat-bg-from) 0%, var(--stat-bg-to) 100%);
     border-radius: 12px;
     border: 1px solid var(--stat-border);
@@ -23,6 +58,7 @@
     text-align: center;
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
     overflow: hidden;
+    box-sizing: border-box;
 }
 
 .adm-stat-card::before {
@@ -70,6 +106,38 @@
     letter-spacing: 0.08em;
 }
 
+/* ── Tabs ────────────────────────────────────────────── */
+.adm-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 24px;
+    gap: 24px;
+}
+
+.adm-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.adm-tab:hover {
+    color: var(--text-color);
+}
+
+.adm-tab.active {
+    color: #007bff;
+    border-bottom-color: #007bff;
+}
+
 /* ── Content Cards (Questions / Answers) ────────────── */
 .adm-card {
     border: 1px solid var(--border-color);
@@ -83,6 +151,7 @@
     gap: 16px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.02);
     transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    margin-bottom: 16px;
 }
 
 .adm-card:hover {
@@ -126,6 +195,33 @@
     align-items: flex-start;
 }
 
+/* ── Buttons ─────────────────────────────────────────── */
+.adm-btn {
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    background: transparent;
+}
+
+.adm-btn-primary { background: #007bff; color: white; }
+.adm-btn-primary:hover { background: #0056b3; }
+
+.adm-btn-success { background: #28a745; color: white; }
+.adm-btn-success:hover { background: #218838; }
+
+.adm-btn-danger { background: transparent; border-color: #dc3545; color: #dc3545; }
+.adm-btn-danger:hover { background: #dc3545; color: white; }
+.adm-btn-danger-contained { background: #dc3545; color: white; border-color: #dc3545; }
+.adm-btn-danger-contained:hover { background: #c82333; border-color: #bd2130; }
+
+
+.adm-btn-outline { border-color: var(--border-color); color: var(--text-color); }
+.adm-btn-outline:hover { background: var(--border-color); }
+
 /* ── Status / Approval Chips ─────────────────────────── */
 .adm-chip {
     font-size: 11px;
@@ -136,6 +232,7 @@
     white-space: nowrap;
     text-transform: uppercase;
     letter-spacing: 0.02em;
+    display: inline-block;
 }
 
 .adm-chip-approved  { background: var(--chip-appr-bg); color: var(--chip-appr-c); border-color: var(--chip-appr-bc); }
@@ -152,20 +249,40 @@
 .adm-table-wrapper {
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    overflow: hidden;
+    overflow-x: auto;
+    background: var(--bg-paper);
     box-shadow: 0 4px 15px rgba(0,0,0,0.03);
 }
 
-/* Shared table header cell */
+.adm-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
 .adm-th {
     font-weight: 700 !important;
     font-size: 0.75rem !important;
     text-transform: uppercase !important;
     color: var(--text-muted) !important;
-    padding-top: 12px !important;
-    padding-bottom: 12px !important;
+    padding: 12px 16px !important;
     background: var(--bg-color) !important;
     border-bottom: 1px solid var(--border-color) !important;
+}
+
+.adm-td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.adm-table tr:last-child .adm-td {
+    border-bottom: none;
+}
+
+.adm-table tr:hover {
+    background: rgba(0,0,0,0.02);
 }
 
 /* ── Empty State ─────────────────────────────────────── */
@@ -186,6 +303,105 @@
     margin-bottom: 6px;
 }
 
+/* ── Dialog / Modal ──────────────────────────────────── */
+.adm-dialog-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+}
+
+.adm-dialog {
+    background: var(--bg-paper);
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border: 1px solid var(--border-color);
+}
+
+.adm-dialog-title {
+    padding: 16px 24px;
+    margin: 0;
+    font-size: 18px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-color);
+    border-radius: 8px 8px 0 0;
+    color: var(--text-color);
+}
+
+.adm-dialog-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.adm-dialog-actions {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    background: var(--bg-color);
+    border-radius: 0 0 8px 8px;
+}
+
+/* Form Controls */
+.adm-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.adm-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.adm-input {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+    background: var(--bg-paper);
+    color: var(--text-color);
+}
+
+.adm-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+}
+
+/* ── Toast / Snackbar ────────────────────────────────── */
+.adm-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: admFadeInUp 0.3s ease-out;
+}
+
+.adm-toast-success { background: #28a745; color: #fff; }
+.adm-toast-error { background: #dc3545; color: #fff; }
+
+@keyframes admFadeInUp {
+    from { opacity: 0; transform: translate(-50%, 20px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
 /* ── Responsive adjustments ─────────────────────── */
 @media (max-width: 768px) {
     .adm-card {
@@ -195,8 +411,5 @@
         width: 100%;
         justify-content: flex-start;
         margin-top: 8px;
-    }
-    .adm-table-wrapper {
-        overflow-x: auto;
     }
 }

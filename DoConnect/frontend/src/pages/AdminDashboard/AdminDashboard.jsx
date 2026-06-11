@@ -3,28 +3,18 @@ import { AuthContext } from '../../context/AuthContext';
 import { getQuestionsAdmin, approveQuestion, resolveQuestion, deleteQuestion } from '../../services/questionService';
 import { getAnswersAdmin, approveAnswer, deleteAnswer } from '../../services/answerService';
 import { getAllUsers, updateUser, deactivateUser } from '../../services/authService';
-import {
-    Container, Box, Typography, Tabs, Tab, Chip, Grid,
-    Snackbar, Alert, Button,
-    Dialog, DialogTitle, DialogContent, DialogActions,
-    TextField, FormControl, InputLabel, Select, MenuItem,
-    Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper,
-} from '@mui/material';
 import './AdminDashboard.css';
 
 // ─── Shared helpers ────────────────────────────────────────────────────────────
 
-const BTN = { textTransform: 'none', fontWeight: 600, borderRadius: '4px', boxShadow: 'none' };
-
 /** Tab label with optional pending badge */
-const TabLabel = ({ text, pending }) => (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
+const TabLabel = ({ text, pending, active, onClick }) => (
+    <button className={`adm-tab ${active ? 'active' : ''}`} onClick={onClick}>
         {text}
         {pending > 0 && (
-            <Chip label={pending} size="small" color="error"
-                sx={{ height: 16, fontSize: '0.62rem', fontWeight: 700 }} />
+            <span className="adm-chip" style={{ background: '#dc3545', color: 'white', marginLeft: '6px' }}>{pending}</span>
         )}
-    </Box>
+    </button>
 );
 
 // ─── Stats row ─────────────────────────────────────────────────────────────────
@@ -37,16 +27,14 @@ const Stats = ({ questionsCount, answersCount, usersCount, totalPending }) => {
         { num: totalPending,   label: 'Pending',   warn: totalPending > 0 },
     ];
     return (
-        <Grid container spacing={2} sx={{ mb: 4 }}>
+        <div className="adm-grid">
             {items.map(({ num, label, warn }) => (
-                <Grid item xs={6} sm={3} key={label}>
-                    <div className={`adm-stat-card${warn ? ' warn' : ''}`}>
-                        <span className="adm-stat-num">{num}</span>
-                        <span className="adm-stat-label">{label}</span>
-                    </div>
-                </Grid>
+                <div key={label} className={`adm-stat-card${warn ? ' warn' : ''}`}>
+                    <span className="adm-stat-num">{num}</span>
+                    <span className="adm-stat-label">{label}</span>
+                </div>
             ))}
-        </Grid>
+        </div>
     );
 };
 
@@ -57,13 +45,11 @@ const QuestionsTab = ({ questions, onApprove, onResolve, onDelete }) => {
         return <p className="adm-empty">No questions found.</p>;
 
     return (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {questions.map((q) => (
                 <div key={q._id} className="adm-card">
                     <div className="adm-card-body">
-                        <Typography variant="subtitle1" sx={{ fontWeight: 600, color: '#333', mb: 0.5 }}>
-                            {q.title}
-                        </Typography>
+                        <h3 className="adm-card-title">{q.title}</h3>
                         <p className="adm-card-preview">
                             {q.body?.slice(0, 160)}{q.body?.length > 160 ? '…' : ''}
                         </p>
@@ -80,19 +66,16 @@ const QuestionsTab = ({ questions, onApprove, onResolve, onDelete }) => {
                     </div>
                     <div className="adm-card-actions">
                         {!q.isApproved && (
-                            <Button variant="contained" color="success" size="small"
-                                onClick={() => onApprove(q._id)} sx={BTN}>Approve</Button>
+                            <button className="adm-btn adm-btn-success" onClick={() => onApprove(q._id)}>Approve</button>
                         )}
                         {q.isApproved && q.status !== 'resolved' && (
-                            <Button variant="contained" color="primary" size="small"
-                                onClick={() => onResolve(q._id)} sx={BTN}>Resolve</Button>
+                            <button className="adm-btn adm-btn-primary" onClick={() => onResolve(q._id)}>Resolve</button>
                         )}
-                        <Button variant="outlined" color="error" size="small"
-                            onClick={() => onDelete(q._id)} sx={BTN}>Delete</Button>
+                        <button className="adm-btn adm-btn-danger" onClick={() => onDelete(q._id)}>Delete</button>
                     </div>
                 </div>
             ))}
-        </Box>
+        </div>
     );
 };
 
@@ -103,7 +86,7 @@ const AnswersTab = ({ answers, onApprove, onDelete }) => {
         return <p className="adm-empty">No answers found.</p>;
 
     return (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {answers.map((a) => (
                 <div key={a._id} className="adm-card">
                     <div className="adm-card-body">
@@ -122,23 +105,17 @@ const AnswersTab = ({ answers, onApprove, onDelete }) => {
                     </div>
                     <div className="adm-card-actions">
                         {!a.isApproved && (
-                            <Button variant="contained" color="success" size="small"
-                                onClick={() => onApprove(a._id)} sx={BTN}>Approve</Button>
+                            <button className="adm-btn adm-btn-success" onClick={() => onApprove(a._id)}>Approve</button>
                         )}
-                        <Button variant="outlined" color="error" size="small"
-                            onClick={() => onDelete(a._id)} sx={BTN}>Delete</Button>
+                        <button className="adm-btn adm-btn-danger" onClick={() => onDelete(a._id)}>Delete</button>
                     </div>
                 </div>
             ))}
-        </Box>
+        </div>
     );
 };
 
 // ─── Users tab ─────────────────────────────────────────────────────────────────
-
-const TH = ({ children, align }) => (
-    <TableCell align={align} className="adm-th">{children}</TableCell>
-);
 
 const UsersTab = ({ users, onEdit, onToggleActive }) => {
     if (!users.length)
@@ -146,87 +123,84 @@ const UsersTab = ({ users, onEdit, onToggleActive }) => {
 
     return (
         <div className="adm-table-wrapper">
-            <TableContainer component={Paper} sx={{ boxShadow: 'none' }}>
-                <Table size="small">
-                    <TableHead>
-                        <TableRow sx={{ bgcolor: '#f1f3f5' }}>
-                            <TH>Name</TH>
-                            <TH>Email</TH>
-                            <TH>Role</TH>
-                            <TH>Status</TH>
-                            <TH align="right">Actions</TH>
-                        </TableRow>
-                    </TableHead>
-                    <TableBody>
-                        {users.map((u) => (
-                            <TableRow key={u._id} hover>
-                                <TableCell sx={{ fontSize: '0.85rem', fontWeight: 500 }}>{u.name}</TableCell>
-                                <TableCell sx={{ fontSize: '0.85rem', color: '#6c757d' }}>{u.email}</TableCell>
-                                <TableCell>
-                                    <span className={`adm-chip ${u.role === 'admin' ? 'adm-chip-admin' : 'adm-chip-user'}`}>
-                                        {u.role.toUpperCase()}
-                                    </span>
-                                </TableCell>
-                                <TableCell>
-                                    <span className={`adm-chip ${u.isActive !== false ? 'adm-chip-online' : 'adm-chip-offline'}`}>
-                                        {u.isActive !== false ? 'Active' : 'Deactivated'}
-                                    </span>
-                                </TableCell>
-                                <TableCell align="right">
-                                    <Box sx={{ display: 'flex', gap: 0.8, justifyContent: 'flex-end' }}>
-                                        <Button variant="outlined" size="small" onClick={() => onEdit(u)}
-                                            sx={{ ...BTN, color: '#495057', borderColor: '#ced4da', py: 0.2 }}>
-                                            Edit
-                                        </Button>
-                                        <Button variant="contained" size="small"
-                                            color={u.isActive !== false ? 'error' : 'success'}
-                                            onClick={() => onToggleActive(u)}
-                                            sx={{ ...BTN, py: 0.2 }}>
-                                            {u.isActive !== false ? 'Deactivate' : 'Activate'}
-                                        </Button>
-                                    </Box>
-                                </TableCell>
-                            </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
-            </TableContainer>
+            <table className="adm-table">
+                <thead>
+                    <tr>
+                        <th className="adm-th">Name</th>
+                        <th className="adm-th">Email</th>
+                        <th className="adm-th">Role</th>
+                        <th className="adm-th">Status</th>
+                        <th className="adm-th" style={{ textAlign: 'right' }}>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {users.map((u) => (
+                        <tr key={u._id}>
+                            <td className="adm-td" style={{ fontWeight: 500 }}>{u.name}</td>
+                            <td className="adm-td" style={{ color: '#6c757d' }}>{u.email}</td>
+                            <td className="adm-td">
+                                <span className={`adm-chip ${u.role === 'admin' ? 'adm-chip-admin' : 'adm-chip-user'}`}>
+                                    {u.role.toUpperCase()}
+                                </span>
+                            </td>
+                            <td className="adm-td">
+                                <span className={`adm-chip ${u.isActive !== false ? 'adm-chip-online' : 'adm-chip-offline'}`}>
+                                    {u.isActive !== false ? 'Active' : 'Deactivated'}
+                                </span>
+                            </td>
+                            <td className="adm-td" style={{ textAlign: 'right' }}>
+                                <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
+                                    <button className="adm-btn adm-btn-outline" onClick={() => onEdit(u)}>Edit</button>
+                                    <button 
+                                        className={`adm-btn ${u.isActive !== false ? 'adm-btn-danger-contained' : 'adm-btn-success'}`}
+                                        onClick={() => onToggleActive(u)}
+                                    >
+                                        {u.isActive !== false ? 'Deactivate' : 'Activate'}
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
         </div>
     );
 };
 
 // ─── Edit-user dialog ──────────────────────────────────────────────────────────
 
-const EditDialog = ({ open, onClose, data, onChange, onSubmit }) => (
-    <Dialog open={open} onClose={onClose}
-        PaperProps={{ sx: { borderRadius: '4px', border: '1px solid #ced4da', minWidth: 320 } }}>
-        <DialogTitle sx={{ bgcolor: '#f8f9fa', borderBottom: '1px solid #dee2e6', py: 1.5, px: 3 }}>
-            <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#2b3e50', m: 0 }}>Edit User</Typography>
-        </DialogTitle>
-        <DialogContent sx={{ px: 3, pt: 2.5, pb: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <TextField label="Name" value={data.name} fullWidth size="small"
-                onChange={(e) => onChange({ ...data, name: e.target.value })}
-                sx={{ '& .MuiOutlinedInput-root': { borderRadius: '4px' } }} />
-            <TextField label="Email" type="email" value={data.email} fullWidth size="small"
-                onChange={(e) => onChange({ ...data, email: e.target.value })}
-                sx={{ '& .MuiOutlinedInput-root': { borderRadius: '4px' } }} />
-            <FormControl fullWidth size="small">
-                <InputLabel>Role</InputLabel>
-                <Select value={data.role} label="Role" sx={{ borderRadius: '4px' }}
-                    onChange={(e) => onChange({ ...data, role: e.target.value })}>
-                    <MenuItem value="user">User</MenuItem>
-                    <MenuItem value="admin">Admin</MenuItem>
-                </Select>
-            </FormControl>
-        </DialogContent>
-        <DialogActions sx={{ px: 3, py: 1.5, bgcolor: '#f8f9fa', borderTop: '1px solid #dee2e6' }}>
-            <Button variant="outlined" size="small" onClick={onClose}
-                sx={{ ...BTN, color: '#495057', borderColor: '#ced4da' }}>Cancel</Button>
-            <Button variant="contained" size="small" onClick={onSubmit}
-                sx={{ ...BTN, bgcolor: '#007bff', '&:hover': { bgcolor: '#0056b3' } }}>Save Changes</Button>
-        </DialogActions>
-    </Dialog>
-);
+const EditDialog = ({ open, onClose, data, onChange, onSubmit }) => {
+    if (!open) return null;
+    
+    return (
+        <div className="adm-dialog-overlay" onClick={onClose}>
+            <div className="adm-dialog" onClick={(e) => e.stopPropagation()}>
+                <h3 className="adm-dialog-title">Edit User</h3>
+                <div className="adm-dialog-content">
+                    <div className="adm-form-group">
+                        <label className="adm-label">Name</label>
+                        <input className="adm-input" value={data.name} onChange={(e) => onChange({ ...data, name: e.target.value })} />
+                    </div>
+                    <div className="adm-form-group">
+                        <label className="adm-label">Email</label>
+                        <input type="email" className="adm-input" value={data.email} onChange={(e) => onChange({ ...data, email: e.target.value })} />
+                    </div>
+                    <div className="adm-form-group">
+                        <label className="adm-label">Role</label>
+                        <select className="adm-input" value={data.role} onChange={(e) => onChange({ ...data, role: e.target.value })}>
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <div className="adm-dialog-actions">
+                    <button className="adm-btn adm-btn-outline" onClick={onClose}>Cancel</button>
+                    <button className="adm-btn adm-btn-primary" onClick={onSubmit}>Save Changes</button>
+                </div>
+            </div>
+        </div>
+    );
+};
 
 // ─── Main Dashboard ────────────────────────────────────────────────────────────
 
@@ -242,7 +216,10 @@ const AdminDashboard = () => {
     const [selectedUser, setSelectedUser] = useState(null);
     const [editData, setEditData] = useState({ name: '', email: '', role: '' });
 
-    const notify = (message, severity = 'success') => setToast({ message, severity });
+    const notify = (message, severity = 'success') => {
+        setToast({ message, severity });
+        setTimeout(() => setToast(null), 3000);
+    };
 
     const load = async () => {
         try {
@@ -282,44 +259,39 @@ const AdminDashboard = () => {
 
     if (user?.role !== 'admin') {
         return (
-            <Container sx={{ py: 6 }}>
-                <Alert severity="error" sx={{ borderRadius: '4px' }}>Access Denied. Admins only.</Alert>
-            </Container>
+            <div className="adm-container" style={{ padding: '48px 24px' }}>
+                <div style={{ padding: '16px', background: '#f8d7da', color: '#721c24', borderRadius: '4px', border: '1px solid #f5c6cb' }}>
+                    Access Denied. Admins only.
+                </div>
+            </div>
         );
     }
 
     return (
-        <Container maxWidth="lg" sx={{ py: 3 }} className="adm-page">
+        <div className="adm-container adm-page">
             {/* Header */}
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1.5, mb: 3 }}>
-                <Box>
-                    <Typography variant="h5" component="h1" sx={{ fontWeight: 700, color: '#2b3e50', m: 0 }}>
-                        Admin Portal
-                    </Typography>
-                    <Typography variant="caption" sx={{ color: '#6c757d', display: 'block', mt: 0.5 }}>
-                        Manage questions, answers, and users
-                    </Typography>
-                </Box>
+            <div className="adm-header">
+                <div>
+                    <h1 className="adm-title">Admin Portal</h1>
+                    <p className="adm-subtitle">Manage questions, answers, and users</p>
+                </div>
                 {totalPending > 0 && (
-                    <Chip label={`${totalPending} Pending`} color="warning" size="small"
-                        sx={{ fontWeight: 700, borderRadius: '4px' }} />
+                    <span className="adm-chip" style={{ background: '#ffc107', color: '#212529', fontSize: '13px', padding: '6px 12px' }}>
+                        {totalPending} Pending
+                    </span>
                 )}
-            </Box>
+            </div>
 
             {/* Stats */}
             <Stats questionsCount={questions.length} answersCount={answers.length}
                 usersCount={users.length} totalPending={totalPending} />
 
             {/* Tabs */}
-            <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 3 }}>
-                <Tabs value={tab} onChange={(_, v) => setTab(v)} indicatorColor="primary" textColor="primary">
-                    <Tab sx={{ textTransform: 'none', fontWeight: 600 }}
-                        label={<TabLabel text={`Questions (${questions.length})`} pending={pendingQ} />} />
-                    <Tab sx={{ textTransform: 'none', fontWeight: 600 }}
-                        label={<TabLabel text={`Answers (${answers.length})`} pending={pendingA} />} />
-                    <Tab sx={{ textTransform: 'none', fontWeight: 600 }} label={`Users (${users.length})`} />
-                </Tabs>
-            </Box>
+            <div className="adm-tabs">
+                <TabLabel text={`Questions (${questions.length})`} pending={pendingQ} active={tab === 0} onClick={() => setTab(0)} />
+                <TabLabel text={`Answers (${answers.length})`} pending={pendingA} active={tab === 1} onClick={() => setTab(1)} />
+                <TabLabel text={`Users (${users.length})`} active={tab === 2} onClick={() => setTab(2)} />
+            </div>
 
             {/* Panels */}
             {tab === 0 && <QuestionsTab questions={questions} onApprove={doApproveQ} onResolve={doResolveQ} onDelete={doDeleteQ} />}
@@ -331,16 +303,12 @@ const AdminDashboard = () => {
                 data={editData} onChange={setEditData} onSubmit={submitEdit} />
 
             {/* Toast */}
-            <Snackbar open={toast !== null} autoHideDuration={3000} onClose={() => setToast(null)}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}>
-                <Alert onClose={() => setToast(null)} severity={toast?.severity || 'success'}
-                    sx={{ width: '100%', borderRadius: '4px',
-                        bgcolor: toast?.severity === 'error' ? undefined : '#212529',
-                        color:   toast?.severity === 'error' ? undefined : '#fff' }}>
-                    {toast?.message}
-                </Alert>
-            </Snackbar>
-        </Container>
+            {toast && (
+                <div className={`adm-toast ${toast.severity === 'error' ? 'adm-toast-error' : 'adm-toast-success'}`}>
+                    {toast.message}
+                </div>
+            )}
+        </div>
     );
 };
 
