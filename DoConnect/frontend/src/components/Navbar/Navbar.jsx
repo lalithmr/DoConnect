@@ -43,11 +43,6 @@ const Navbar = () => {
                             Admin Panel
                         </RouterLink>
                     )}
-                    {token && (
-                        <RouterLink to="/profile" className="nav-link" onClick={() => setIsMenuOpen(false)}>
-                            Profile
-                        </RouterLink>
-                    )}
                 </nav>
 
                 {/* ─── Right Side Actions ─── */}
@@ -59,9 +54,15 @@ const Navbar = () => {
                     {token ? (
                         <>
                             <div className="nav-divider"></div>
-                            <span className="nav-user-name" style={{ color: '#007bff', fontSize: '14px', fontWeight: 'bold' }}>
+                            <RouterLink 
+                                to="/profile" 
+                                className="nav-user-name" 
+                                onClick={() => setIsMenuOpen(false)}
+                                style={{ textDecoration: 'none' }}
+                                title="Go to Profile"
+                            >
                                 {user?.name?.charAt(0)?.toUpperCase() || 'U'}
-                            </span>
+                            </RouterLink>
                             <button className="nav-btn nav-btn-logout" onClick={() => { setIsMenuOpen(false); logout(); }}>
                                 Logout
                             </button>

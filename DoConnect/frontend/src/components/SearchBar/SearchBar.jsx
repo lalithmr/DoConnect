@@ -3,29 +3,48 @@ import './SearchBar.css';
 const SearchBar = ({ onSearch, value, onChange }) => {
     return (
         <form
-            className="uiverse-search-form"
-            onSubmit={(e) => { 
-                e.preventDefault(); 
-                onSearch(); 
+            className="searchbar-wrapper premium-search"
+            onSubmit={(e) => {
+                e.preventDefault();
+                onSearch();
             }}
         >
-            <button type="submit" aria-label="search">
-                <svg width="17" height="16" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="search">
-                    <path d="M7.667 12.667A5.333 5.333 0 107.667 2a5.333 5.333 0 000 10.667zM14.334 14l-2.9-2.9" stroke="currentColor" strokeWidth="1.333" strokeLinecap="round" strokeLinejoin="round"></path>
+            <div className="searchbar-icon-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
                 </svg>
-            </button>
+            </div>
+            
             <input
-                className="uiverse-search-input"
-                placeholder="Search Questions..."
-                required=""
+                className="searchbar-input"
                 type="text"
+                placeholder="What do you want to learn today?"
+                aria-label="search questions"
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
             />
-            <button className="reset" type="reset" onClick={() => { onChange(''); onSearch(); }}>
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
+
+            {value && (
+                <button
+                    type="button"
+                    className="searchbar-clear-btn"
+                    onClick={() => {
+                        onChange('');
+                        // We can call onSearch here if we want immediate feedback on clear
+                        setTimeout(() => onSearch(), 0);
+                    }}
+                    aria-label="clear search"
+                >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            )}
+
+            <button type="submit" className="searchbar-submit-btn" aria-label="submit search">
+                Search
             </button>
         </form>
     );

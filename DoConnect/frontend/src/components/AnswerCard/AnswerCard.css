@@ -1,27 +1,41 @@
-/* ── AnswerCard ────────────────────────────────── */
+/* ── AnswerCard Premium ────────────────────────── */
 .acard {
-    background: #ffffff;
-    border: 1px solid #dee2e6;
-    border-radius: 4px;
-    padding: 16px 20px;
-    margin-bottom: 16px;
-    box-shadow: 0 1px 3px rgba(251, 251, 251, 0.05);
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+[data-theme='dark'] .acard {
+    background: rgba(30, 41, 59, 0.5);
+    backdrop-filter: blur(10px);
 }
 
 .acard-approved {
-    border-left: 4px solid #28a745;
+    border-left: 4px solid var(--success);
 }
 
 .acard-pending {
-    border-left: 4px solid #ffc107;
+    border-left: 4px solid var(--warning);
+}
+
+.acard:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-md), 0 0 0 1px rgba(59, 130, 246, 0.1);
+    transform: translateY(-2px);
 }
 
 /* ── Body ───────────────────────────────────────── */
 .acard-body {
-    font-size: 14px;
-    color: #333333;
-    margin: 0 0 12px;
-    line-height: 1.5;
+    font-size: 15px;
+    color: var(--text);
+    margin: 0 0 16px;
+    line-height: 1.6;
     white-space: pre-wrap;
 }
 
@@ -31,33 +45,35 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 12px;
     font-size: 13px;
-    color: #6c757d;
+    color: var(--text-muted);
 }
 
 .acard-meta strong {
-    color: #495057;
+    color: var(--text);
+    font-weight: 600;
 }
 
 .acard-status {
     font-size: 11px;
-    font-weight: 600;
-    padding: 2px 6px;
-    border-radius: 3px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
     text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .acard-status-approved {
-    background: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid rgba(16, 185, 129, 0.2);
 }
 
 .acard-status-pending {
-    background: #fff3cd;
-    color: #856404;
-    border: 1px solid #ffeeba;
+    background: var(--warning-bg);
+    color: var(--warning);
+    border: 1px solid rgba(245, 158, 11, 0.2);
 }
 
 /* ── User Actions (Like / Comment) ──────────────── */
@@ -65,31 +81,35 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    margin-top: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border-color);
 }
 
 .acard-action-group {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
 }
 
 .acard-icon-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
-    border: 1px solid #ced4da;
-    border-radius: 4px;
-    background: #f8f9fa;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--surface-soft);
     cursor: pointer;
-    color: #495057;
-    transition: background-color 0.1s;
+    color: var(--text-soft);
+    transition: all 0.2s ease;
 }
 
 .acard-icon-btn:hover:not(:disabled) {
-    background: #e9ecef;
+    background: var(--surface-border);
+    color: var(--primary);
+    transform: translateY(-1px);
 }
 
 .acard-icon-btn:disabled {
@@ -98,83 +118,90 @@
 }
 
 .acard-icon-btn.liked {
-    background: #007bff;
+    background: var(--primary);
     color: #ffffff;
-    border-color: #007bff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
 }
 
 .acard-icon-btn.liked:hover:not(:disabled) {
-    background: #0056b3;
+    background: var(--primary-dark);
 }
 
 .acard-icon-btn.comment-btn {
-    color: #17a2b8;
+    color: var(--primary);
 }
 
 .acard-icon-btn.comment-btn:hover:not(:disabled) {
-    background: #e2f0d9;
-    color: #17a2b8;
+    background: var(--primary-light);
+    color: var(--primary-dark);
 }
 
 .acard-icon-btn svg {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
 }
 
 .acard-count {
-    font-size: 13px;
-    color: #495057;
-    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 700;
 }
 
 /* ── Comments Section ───────────────────────────── */
 .acard-comments {
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid #dee2e6;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
 }
 
 .acard-comments-title {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
-    color: #495057;
-    margin: 0 0 8px;
+    color: var(--text);
+    margin: 0 0 12px;
 }
 
 .acard-comment-list {
     list-style: none;
     padding: 0;
-    margin: 0 0 10px;
+    margin: 0 0 12px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
 }
 
 .acard-comment-item {
-    background: #f8f9fa;
-    border: 1px solid #e9ecef;
-    border-radius: 4px;
-    padding: 6px 10px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 14px;
+    transition: border-color 0.2s ease;
+}
+
+.acard-comment-item:hover {
+    border-color: var(--primary-light);
 }
 
 .acard-comment-author {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
-    color: #2b3e50;
-    margin: 0 0 2px;
+    color: var(--text);
+    margin: 0 0 4px;
 }
 
 .acard-comment-text {
-    font-size: 13px;
-    color: #333333;
+    font-size: 14px;
+    color: var(--text-soft);
     margin: 0;
-    line-height: 1.4;
+    line-height: 1.5;
 }
 
 .acard-no-comments {
-    font-size: 13px;
-    color: #6c757d;
-    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 12px;
+    font-style: italic;
 }
 
 /* ── Comment Form ───────────────────────────────── */
@@ -186,47 +213,50 @@
 
 .acard-comment-input {
     flex: 1;
-    padding: 6px 10px;
-    border: 1px solid #ced4da;
-    border-radius: 4px;
-    font-size: 13px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
     font-family: inherit;
-    color: #333333;
+    color: var(--text);
     outline: none;
-    background: #ffffff;
+    background: transparent;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .acard-comment-input:focus {
-    border-color: #007bff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
 .acard-comment-input::placeholder {
-    color: #6c757d;
+    color: var(--text-muted);
 }
 
 .acard-comment-submit {
     font-family: inherit;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 4px;
-    border: 1px solid #ced4da;
-    background: #f8f9fa;
-    color: #495057;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--primary);
+    background: var(--primary-light);
+    color: var(--primary-dark);
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 0.1s;
+    transition: all 0.2s ease;
 }
 
 .acard-comment-submit:hover {
-    background: #e9ecef;
-    border-color: #007bff;
-    color: #007bff;
+    background: var(--primary);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2);
 }
 
 .acard-login-msg {
-    font-size: 13px;
-    color: #6c757d;
+    font-size: 14px;
+    color: var(--text-muted);
     margin: 0;
 }
 
@@ -234,37 +264,43 @@
 .acard-admin-actions {
     display: flex;
     gap: 8px;
-    margin-top: 12px;
+    margin-top: 16px;
 }
 
 .acard-btn {
     font-family: inherit;
     font-size: 12px;
     font-weight: 600;
-    padding: 5px 12px;
-    border-radius: 4px;
-    border: 1px solid transparent;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: none;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 0.1s;
+    transition: all 0.2s ease;
 }
 
 .acard-btn-approve {
-    background: #28a745;
+    background: var(--success);
     color: #fff;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
 }
 
 .acard-btn-approve:hover {
-    background: #218838;
+    background: #059669;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
 }
 
 .acard-btn-delete {
-    background: #dc3545;
+    background: var(--danger);
     color: #fff;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
 }
 
 .acard-btn-delete:hover {
-    background: #c82333;
+    background: #dc2626;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
 }
 
 /* ── Responsive adjustments ─────────────────────── */
@@ -272,7 +308,7 @@
     .acard-meta {
         flex-direction: column;
         align-items: flex-start;
-        gap: 4px;
+        gap: 8px;
     }
     .acard-user-actions {
         flex-wrap: wrap;
