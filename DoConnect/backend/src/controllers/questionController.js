@@ -1,4 +1,6 @@
 const QandA = require("../models/QandA");
+const User = require("../models/User");
+const { sendEmailToAdmins, sendEmailToUser } = require("../services/mailService");
 class QuestionDTO {
     constructor({ title, body, topic, user }) {
         if (!title || !body) {
@@ -64,6 +66,15 @@ const createQuestion = async (req, res) => {
         const { title, body, topic } = req.body;
         const dto = new QuestionDTO({ title, body, topic, user: req.user.id });
         const question = await questionService.createQuestion(dto);
+        //mail for admin
+        sendEmailToAdmins("New Question Pending Approval", `A new question titled "${title}" has been submitted and is waiting for your approval.`);
+
+        const user = await User.findById(req.user.id);
+        if (user && user.email) {
+            //mail for user
+            sendEmailToUser(user.email, "Question Submitted", `Your question "${title}" has been successfully submitted and is pending admin approval.`);
+        }
+
         res.status(201).json(question);
     } catch (error) {
         res.status(500).json({ message: error.message });
@@ -87,11 +98,16 @@ const updateQuestion = async (req, res) => {
 
 const approveQuestion = async (req, res) => {
     try {
-        const question = await QandA.findOne({ _id: req.params.id, type: "question" });
+        const question = await QandA.findOne({ _id: req.params.id, type: "question" }).populate("user");
         if (!question) return res.status(404).json({ message: "Question not found" });
 
         question.isApproved = true;
         const updated = await question.save();
+
+        if (question.user && question.user.email) {
+            sendEmailToUser(question.user.email, "Question Approved", `Good news! Your question "${question.title}" has been approved by an admin and is now visible to everyone.`);
+        }
+
         res.json(updated);
     } catch (error) {
         res.status(500).json({ message: error.message });
